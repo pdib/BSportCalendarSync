@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 350px;
+            min-height: 400px;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .header {
+            padding: 20px;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            margin: 8px 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .section {
+            margin-bottom: 20px;
+        }
+        
+        .section h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        .settings-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .form-group label {
+            font-size: 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-group input {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 12px;
+        }
+        
+        .btn-primary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-primary:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .watched-classes {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .class-item {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .class-item h4 {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+        }
+        
+        .class-item p {
+            margin: 0;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .class-item .actions {
+            margin-top: 8px;
+            display: flex;
+            gap: 8px;
+        }
+        
+        .status {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .status.success {
+            background: rgba(76, 175, 80, 0.3);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+        }
+        
+        .status.error {
+            background: rgba(244, 67, 54, 0.3);
+            border: 1px solid rgba(244, 67, 54, 0.5);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            opacity: 0.7;
+        }
+        
+        .empty-state img {
+            width: 48px;
+            height: 48px;
+            opacity: 0.5;
+            margin-bottom: 12px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            opacity: 0.7;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-item .number {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .stat-item .label {
+            font-size: 11px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .setup-view {
+            text-align: center;
+        }
+        
+        .setup-view h2 {
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .setup-view p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 BSport Class Watcher</h1>
+        <p>Get notified when spots open up!</p>
+    </div>
+    
+    <div class="content">
+        <!-- Setup View -->
+        <div id="setupView" class="setup-view hidden">
+            <h2>Welcome! Let's get started</h2>
+            <p>Configure your settings to start watching BSport classes for availability.</p>
+            
+            <div class="settings-form">
+                <div class="form-group">
+                    <label for="userId">Your BSport Member ID</label>
+                    <input type="text" id="userId" placeholder="Enter your BSport member ID">
+                </div>
+                
+                <div class="form-group">
+                    <label for="emailAddress">Email for Notifications</label>
+                    <input type="email" id="emailAddress" placeholder="Enter your email address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="apiEndpoint">API Endpoint (Optional)</label>
+                    <input type="url" id="apiEndpoint" placeholder="https://your-function-app.azurewebsites.net/api">
+                </div>
+                
+                <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+            </div>
+        </div>
+        
+        <!-- Main View -->
+        <div id="mainView" class="hidden">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="number" id="watchedCount">0</div>
+                    <div class="label">Watching</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" id="availableCount">0</div>
+                    <div class="label">Available</div>
+                </div>
+            </div>
+            
+            <div id="statusMessage" class="status hidden"></div>
+            
+            <div class="section">
+                <h3>Watched Classes</h3>
+                <div id="watchedClasses" class="watched-classes">
+                    <div id="loadingClasses" class="loading">Loading your watched classes...</div>
+                    <div id="emptyState" class="empty-state hidden">
+                        <div>👀</div>
+                        <p>No classes being watched yet</p>
+                        <p style="font-size: 11px; opacity: 0.7;">Browse BSport and click "Watch for spots" on classes you're interested in!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 8px; margin-top: 16px;">
+                <button id="refreshBtn" class="btn btn-secondary" style="flex: 1;">Refresh</button>
+                <button id="settingsBtn" class="btn btn-secondary" style="flex: 1;">Settings</button>
+            </div>
+        </div>
+        
+        <!-- Settings View -->
+        <div id="settingsView" class="hidden">
+            <div class="section">
+                <h3>Settings</h3>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label for="settingsUserId">Member ID</label>
+                        <input type="text" id="settingsUserId">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="settingsEmail">Email Address</label>
+                        <input type="email" id="settingsEmail">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="settingsApiEndpoint">API Endpoint</label>
+                        <input type="url" id="settingsApiEndpoint">
+                    </div>
+                    
+                    <div style="display: flex; gap: 8px;">
+                        <button id="updateSettings" class="btn btn-primary" style="flex: 1;">Update</button>
+                        <button id="backToMain" class="btn btn-secondary" style="flex: 1;">Back</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Notification Settings</h3>
+                <div class="settings-form">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="immediateNotifications" style="margin: 0;">
+                        <span>Immediate notifications</span>
+                    </label>
+                    
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="dailySummary" style="margin: 0;">
+                        <span>Daily summary emails</span>
+                    </label>
+                    
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="weeklySummary" style="margin: 0;">
+                        <span>Weekly summary emails</span>
+                    </label>
+                    
+                    <button id="testNotification" class="btn btn-secondary">Send Test Notification</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

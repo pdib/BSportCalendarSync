@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "BSport Class Watcher",
+  "version": "1.0.0",
+  "description": "Watch BSport classes for availability and get email notifications when spots open up",
+  
+  "permissions": [
+    "activeTab",
+    "storage",
+    "https://api.production.bsport.io/*",
+    "https://*.azurewebsites.net/*"
+  ],
+  
+  "host_permissions": [
+    "https://www.bsport.io/*",
+    "https://*.bsport.io/*"
+  ],
+  
+  "content_scripts": [
+    {
+      "matches": ["https://www.bsport.io/*", "https://*.bsport.io/*"],
+      "js": ["content-script.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BSport Class Watcher"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["images/*"],
+      "matches": ["https://www.bsport.io/*", "https://*.bsport.io/*"]
+    }
+  ]
+}

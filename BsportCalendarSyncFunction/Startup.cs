@@ -37,6 +37,16 @@ namespace BsportCalendarSyncFunction
             });
             builder.Services.AddTransient<SyncConfigStorage>();
             builder.Services.AddTransient<CoreEngine>();
+            
+            // Register new services for watch classes feature
+            builder.Services.AddTransient<UserNotificationStorage>();
+            builder.Services.AddTransient<AvailabilityMonitor>();
+            builder.Services.AddTransient<EmailNotificationService>();
+            builder.Services.AddTransient<NotificationEngine>();
+            
+            // Register new controllers
+            builder.Services.AddTransient<ClassWatchingController>();
+            builder.Services.AddTransient<UserManagementController>();
         }
 
         public override void ConfigureAppConfiguration(IFunctionsConfigurationBuilder builder)

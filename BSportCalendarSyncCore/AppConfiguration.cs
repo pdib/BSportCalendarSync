@@ -10,5 +10,12 @@ namespace BSportCalendarSyncCore
         public string GoogleApiClientSecretKeyVaultKey { get; set; }
         public string StorageUri { get; set; }
         public string StorageTableName { get; set; }
+        
+        // Email Configuration
+        public string EmailServiceConnectionStringKey { get; set; }
+        public string EmailSenderAddress { get; set; }
+        public string EmailSenderName { get; set; }
+        public string EmailTemplateStorageContainer { get; set; }
+        public string BaseUrl { get; set; } // For unsubscribe links
     }
 }
