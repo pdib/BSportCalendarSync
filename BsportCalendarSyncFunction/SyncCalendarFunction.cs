@@ -17,10 +17,17 @@ namespace BsportCalendarSyncFunction
 
         [Function("SyncCalendarFunction")]
         public async Task<IActionResult> Run(
-            [HttpTrigger(AuthorizationLevel.Function, "GET", Route = "/api/calendar-sync")] HttpRequest request)
+            [HttpTrigger(AuthorizationLevel.Function, "GET", Route = "SyncCalendarFunction")] HttpRequest request)
         {
             await engine.SyncCalendarsForAllUsers(request.HttpContext.RequestAborted);
             return new OkResult();
+        }
+
+        [Function("SyncCalendarFunctionAlias")]
+        public Task<IActionResult> RunCalendarSyncAlias(
+            [HttpTrigger(AuthorizationLevel.Function, "GET", Route = "calendar-sync")] HttpRequest request)
+        {
+            return Run(request);
         }
     }
 }

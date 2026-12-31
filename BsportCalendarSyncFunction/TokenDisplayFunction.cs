@@ -16,7 +16,7 @@ namespace BsportCalendarSyncFunction
 
         [Function("oauth-fetcher")]
         public IActionResult DisplayToken(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "GET", Route = "/api/oauth-fetcher")] HttpRequest request)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "GET", Route = "oauth-fetcher")] HttpRequest request)
         {
             log.LogInformation("Receiving token from auth.");
             return new OkObjectResult(request.QueryString.Value);
