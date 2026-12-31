@@ -35,8 +35,7 @@ namespace BsportCalendarSyncFunction
                 }
                 return new DefaultAzureCredential();
             });
-            builder.Services.AddTransient<SyncConfigStorage>();
-            builder.Services.AddTransient<CoreEngine>();
+            builder.Services.AddCalendarSyncCore();
         }
 
         public override void ConfigureAppConfiguration(IFunctionsConfigurationBuilder builder)

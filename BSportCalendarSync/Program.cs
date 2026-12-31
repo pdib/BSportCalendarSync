@@ -34,13 +34,12 @@
                     services.AddTransient<TokenCredential>(
                         _ => new ClientSecretCredential(appConfig.TenantId, appConfig.AppId, appConfig.AppSecret));
                     services.AddLogging(configure => configure.AddConsole());
-                    services.AddTransient<SyncConfigStorage>();
-                    services.AddTransient<CoreEngine>();
+                    services.AddCalendarSyncCore();
                 })
                 .Build();
 
             var engine = host.Services.GetService<CoreEngine>();
-            engine.SyncCalendarsForAllUsers();
+            await engine.SyncCalendarsForAllUsers();
         }
     }
 }

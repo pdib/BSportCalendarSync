@@ -1,35 +1,39 @@
-﻿namespace BSportCalendarSyncCore
+namespace BSportCalendarSyncCore
 {
     using System;
     using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-    using System.Threading.Tasks;
+    using Newtonsoft.Json;
 
     internal class GoogleCalendarEvent
     {
         public string Id { get; set; }
+        public string Status { get; set; }
         public string Description { get; set; }
-
         public string Summary { get; set; }
-        public EventDate Start { get; set; } = new();
-        public EventDate End { get; set; } = new();
-        public EventExtendedProperties ExtendedProperties { get; set; } = new();
-
+        public string Location { get; set; }
+        public DateTimeOffset? Updated { get; set; }
+        public int? Sequence { get; set; }
+        public EventDate Start { get; set; } = new EventDate();
+        public EventDate End { get; set; } = new EventDate();
+        public EventExtendedProperties ExtendedProperties { get; set; } = new EventExtendedProperties();
         public string ColorId { get; set; }
 
-        public class EventDate
+        internal class EventDate
         {
-            public DateTime? Date { get; set; }
-            public DateTime DateTime { get; set; } 
+            [JsonProperty("date", NullValueHandling = NullValueHandling.Include)]
+            public string Date { get; set; }
+
+            [JsonProperty("dateTime", NullValueHandling = NullValueHandling.Include)]
+            public DateTimeOffset? DateTime { get; set; }
+
+            [JsonProperty("timeZone", NullValueHandling = NullValueHandling.Include)]
             public string TimeZone { get; set; }
         }
 
-        public class EventExtendedProperties
+        internal class EventExtendedProperties
         {
-            public Dictionary<string, string> Private { get; set; } = new();
-            public Dictionary<string, string> Public { get; set; } = new();
-
+            public Dictionary<string, string> Private { get; set; } = new Dictionary<string, string>();
+            public Dictionary<string, string> Public { get; set; } = new Dictionary<string, string>();
         }
     }
 }
