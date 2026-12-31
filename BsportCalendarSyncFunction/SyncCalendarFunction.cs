@@ -1,11 +1,9 @@
 namespace BsportCalendarSyncFunction
 {
-    using Microsoft.Azure.WebJobs;
-    using Microsoft.Extensions.Logging;
     using BSportCalendarSyncCore;
-    using Microsoft.AspNetCore.Mvc;
     using Microsoft.AspNetCore.Http;
-    using Microsoft.Azure.WebJobs.Extensions.Http;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.Azure.Functions.Worker;
     using System.Threading.Tasks;
 
     public class SyncCalendarFunction
@@ -17,8 +15,9 @@ namespace BsportCalendarSyncFunction
             this.engine = engine;
         }
 
-        [FunctionName("SyncCalendarFunction")]
-        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Function, "GET", "/api/calendar-sync")] HttpRequest request, ILogger log)
+        [Function("SyncCalendarFunction")]
+        public async Task<IActionResult> Run(
+            [HttpTrigger(AuthorizationLevel.Function, "GET", Route = "/api/calendar-sync")] HttpRequest request)
         {
             await engine.SyncCalendarsForAllUsers(request.HttpContext.RequestAborted);
             return new OkResult();

@@ -1,23 +1,25 @@
-﻿namespace BsportCalendarSyncFunction
+namespace BsportCalendarSyncFunction
 {
     using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Mvc;
-    using Microsoft.Azure.WebJobs;
-    using Microsoft.Azure.WebJobs.Extensions.Http;
+    using Microsoft.Azure.Functions.Worker;
     using Microsoft.Extensions.Logging;
 
     public class TokenDisplayFunction
     {
-        [FunctionName("oauth-fetcher")]
+        private readonly ILogger<TokenDisplayFunction> log;
+
+        public TokenDisplayFunction(ILogger<TokenDisplayFunction> log)
+        {
+            this.log = log;
+        }
+
+        [Function("oauth-fetcher")]
         public IActionResult DisplayToken(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "GET", "/api/oauth-fetcher")] HttpRequest request,
-            ILogger log)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "GET", Route = "/api/oauth-fetcher")] HttpRequest request)
         {
             log.LogInformation("Receiving token from auth.");
-
-            string query = request.QueryString.Value;
-
-            return new OkObjectResult(query);
+            return new OkObjectResult(request.QueryString.Value);
         }
     }
 }
